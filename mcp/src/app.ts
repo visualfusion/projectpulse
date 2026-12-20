@@ -1469,6 +1469,13 @@ function renderSettingsPanel(): string {
             .join("")}
         </div>
       </div>
+      <div class="settings-row">
+        <span class="settings-label">${escapeHtml(s.liveRefreshLabel)}</span>
+        <button class="live-btn ${prefs.autoRefresh ? "is-on" : "is-off"}" type="button" data-action="toggle-auto-refresh" data-tip="${escapeHtml(getLiveTip())}" aria-label="${escapeHtml(prefs.autoRefresh ? s.liveAriaPause : s.liveAriaEnable)}">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>${escapeHtml(prefs.autoRefresh ? s.live : s.pause)}</span>
+        </button>
+      </div>
       <div class="settings-col">
         <label class="settings-label" for="dirs-input">${escapeHtml(s.foldersLabel)}</label>
         <textarea id="dirs-input" class="dirs-input" rows="2" placeholder="${escapeHtml(placeholder)}">${escapeHtml(currentValue)}</textarea>
@@ -1723,10 +1730,6 @@ function render() {
           ${renderPulseSummary()}
         </div>
         <div class="head-actions">
-          <button class="live-btn ${prefs.autoRefresh ? "is-on" : "is-off"}" type="button" data-action="toggle-auto-refresh" data-tip="${escapeHtml(getLiveTip())}" aria-label="${escapeHtml(prefs.autoRefresh ? s.liveAriaPause : s.liveAriaEnable)}">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(prefs.autoRefresh ? s.live : s.pause)}</span>
-          </button>
           <button class="icon-btn ${searchOpen ? "is-active-icon" : ""}" type="button" data-action="toggle-search" data-tip="${escapeHtml(s.searchTip)}" aria-label="${escapeHtml(s.searchTip)}">${SVG.search}</button>
           <button class="icon-btn ${isFetchingAll ? "is-busy-pulse" : ""}" type="button" data-action="fetch-all" data-tip="${escapeHtml(isFetchingAll ? s.fetchAllBusyTip : s.fetchAllTip)}" aria-label="${escapeHtml(s.fetchAllTip)}" ${
             isFetchingAll ? "disabled" : ""

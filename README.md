@@ -8,6 +8,20 @@ A local Git status and quick-action plugin for [Google Antigravity](https://anti
 
 ![ProjectPulse showing pinned, active, and clean repositories alongside an expanded commit diff in Antigravity](assets/screenshot.png)
 
+## Free native macOS app
+
+Prefer a standalone desktop app outside Antigravity? **ProjectPulse for macOS** is completely free—built with native SwiftUI and Liquid Glass for macOS 26+.
+
+It adds a menu bar status item, syntax-highlighted diffs with inline editing, a searchable commit history, visual image diffs, guided first-run folder discovery, Sparkle auto-updates, and full English, German, and Japanese localization.
+
+**[Download ProjectPulse for macOS (Free)](https://www.visualfusion.de/en/projectpulse/)** · or install via Homebrew:
+
+```bash
+brew install --cask visualfusion/tap/projectpulse
+```
+
+![ProjectPulse native macOS app showing pinned repositories, diffs, stashes, and Liquid Glass toolbar](assets/app-screenshot.png)
+
 ## What it does
 
 ProjectPulse scans one or more local folders for Git repositories and separates repos that need attention (uncommitted changes, unpushed commits, conflicts, or active rebase/merge states) from clean ones. A summary line and thin status bar under the header track open files, ahead/behind counts, feature branches, and stashes across all repositories at once.
@@ -28,7 +42,7 @@ ProjectPulse covers routine tasks so you do not have to switch to a terminal for
 - Discard tracked unstaged changes (2-click confirmation) or stash, pop, and drop changes.
 - View any changed file directly inside ProjectPulse with line numbers, word wrap, copy, a File/Diff toggle, and a Back button (with an optional jump to an Antigravity editor tab), attach a repo's status and diff to your next chat message, or open the repository on GitHub.
 
-Background polling refreshes visible repositories every 8 seconds and only re-renders when something changed. You can pause it from the Live pill in the header.
+Background polling refreshes visible repositories every 8 seconds and only re-renders when something changed. You can toggle it in Settings.
 
 ## Safety and privacy
 
@@ -62,7 +76,7 @@ agy plugin install ./projectpulse
 
 Open ProjectPulse from the side pane `+` menu, from the left sidebar, or by typing `/pulse` in chat.
 
-Click the gear icon in the header to switch the language (`Auto`, `EN`, `DE`, `JA`) or configure your project folders.
+Click the gear icon in the header to switch the language (`Auto`, `EN`, `DE`, `JA`), toggle live refresh, or configure your project folders.
 
 ### Folder discovery
 

@@ -30,6 +30,7 @@ export interface Strings {
   settingsTip: string;
   settingsTitle: string;
   languageLabel: string;
+  liveRefreshLabel: string;
   langAuto: string;
   foldersLabel: string;
   foldersHintAuto: string;
@@ -239,6 +240,7 @@ const en: Strings = {
   settingsTip: "Language and project folders",
   settingsTitle: "Settings",
   languageLabel: "Language",
+  liveRefreshLabel: "Live refresh",
   langAuto: "Auto",
   foldersLabel: "Project folders",
   foldersHintAuto: "Auto-detected from home directory. Add one path per line to override.",
@@ -476,6 +478,7 @@ const de: Strings = {
   settingsTip: "Sprache und Projektordner",
   settingsTitle: "Einstellungen",
   languageLabel: "Sprache",
+  liveRefreshLabel: "Live-Aktualisierung",
   langAuto: "Auto",
   foldersLabel: "Projektordner",
   foldersHintAuto: "Automatisch erkannt. Ein Pfad pro Zeile überschreibt die Auswahl.",
@@ -713,6 +716,7 @@ const ja: Strings = {
   settingsTip: "言語とプロジェクトフォルダー",
   settingsTitle: "設定",
   languageLabel: "言語",
+  liveRefreshLabel: "自動更新",
   langAuto: "自動",
   foldersLabel: "プロジェクトフォルダー",
   foldersHintAuto: "ホームディレクトリから自動検出しています。上書きする場合は1行に1パス入力してください。",
