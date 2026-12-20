@@ -21,6 +21,9 @@ jobs:
       - name: Typecheck
         working-directory: mcp
         run: npm run typecheck
+      - name: Run tests
+        working-directory: mcp
+        run: npm test
       - name: Build bundles
         working-directory: mcp
         run: npm run build
