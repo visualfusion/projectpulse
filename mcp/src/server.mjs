@@ -12,6 +12,16 @@ import {
   ListToolsRequestSchema,
   ReadResourceRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import {
+  getDemoCommitDiff,
+  getDemoFileContent,
+  getDemoImageDiff,
+  getDemoPrefs,
+  getDemoRepoDetails,
+  getDemoRepoSummary,
+  getDemoSnapshot,
+  toggleDemoPin,
+} from "./demoData.mjs";
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -152,7 +162,8 @@ function readPrefs() {
     const autoRefresh = typeof raw?.autoRefresh === "boolean" ? raw.autoRefresh : true;
     const locale = VALID_LOCALES.has(raw?.locale) ? raw.locale : "auto";
     const projectDirs = normalizeProjectDirs(raw?.projectDirs);
-    return { pinned, cleanCollapsed, autoRefresh, locale, projectDirs };
+    const demoMode = Boolean(raw?.demoMode);
+    return { pinned, cleanCollapsed, autoRefresh, locale, projectDirs, demoMode };
   } catch {
     return {
       pinned: [],
@@ -160,6 +171,7 @@ function readPrefs() {
       autoRefresh: true,
       locale: "auto",
       projectDirs: [],
+      demoMode: false,
     };
   }
 }
@@ -174,10 +186,31 @@ function writePrefs(prefs) {
     locale: VALID_LOCALES.has(prefs?.locale) ? prefs.locale : "auto",
     projectDirs: normalizeProjectDirs(prefs?.projectDirs),
   };
+  if (prefs?.demoMode === true) {
+    normalized.demoMode = true;
+  }
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(PREFS_PATH, JSON.stringify(normalized, null, 2) + "\n", "utf8");
-  return normalized;
+  return prefs?.demoMode === true ? normalized : { ...normalized, demoMode: false };
 }
+
+function isDemoMode(prefs = readPrefs()) {
+  const envFlag = String(process.env.PROJECTPULSE_DEMO || "").trim().toLowerCase();
+  return Boolean(prefs?.demoMode) || envFlag === "1" || envFlag === "true";
+}
+
+const DEMO_READ_ONLY_TOOLS = new Set([
+  "push_repo",
+  "pull_repo",
+  "stage_files",
+  "unstage_files",
+  "commit_repo",
+  "switch_branch",
+  "discard_file",
+  "stash_push",
+  "stash_pop",
+  "stash_drop",
+]);
 
 function resolveActiveDirs(prefs = readPrefs()) {
   if (prefs.projectDirs.length > 0) {
@@ -1700,6 +1733,94 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
 
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
+  const activePrefs = readPrefs();
+
+  if (isDemoMode(activePrefs)) {
+    if (name === "repo_details") {
+      const details = getDemoRepoDetails(args?.repo);
+      return {
+        content: [{ type: "text", text: `${details.name}: ${details.files.length} changed files.` }],
+        structuredContent: { details },
+      };
+    }
+
+    if (name === "commit_diff") {
+      const commitDiff = getDemoCommitDiff(args?.repo, args?.hash);
+      return {
+        content: [{ type: "text", text: `${commitDiff.repo}@${commitDiff.shortHash}: ${commitDiff.totalFiles} files.` }],
+        structuredContent: { commitDiff },
+      };
+    }
+
+    if (name === "image_diff") {
+      const imageDiff = getDemoImageDiff(args);
+      return {
+        content: [{ type: "text", text: `Image diff for ${imageDiff.path}` }],
+        structuredContent: { imageDiff },
+      };
+    }
+
+    if (name === "read_file_content") {
+      const fileContent = getDemoFileContent(args);
+      return {
+        content: [{ type: "text", text: `Loaded ${fileContent.path}` }],
+        structuredContent: { fileContent },
+      };
+    }
+
+    if (name === "toggle_pin") {
+      const { repo, nowPinned, pinned } = toggleDemoPin(args?.repo);
+      return {
+        content: [{ type: "text", text: nowPinned ? `Pinned ${repo.name}.` : `Unpinned ${repo.name}.` }],
+        structuredContent: { prefs: { ...activePrefs, pinned } },
+      };
+    }
+
+    if (name === "fetch_repo") {
+      const summary = getDemoRepoSummary(args?.repo);
+      const details = getDemoRepoDetails(args?.repo);
+      return {
+        content: [{ type: "text", text: `${details.name}: remote updated.` }],
+        structuredContent: { repo: summary, details, updatedAt: new Date().toISOString() },
+      };
+    }
+
+    if (name === "fetch_all_repos") {
+      const snapshot = getDemoSnapshot();
+      return {
+        content: [{ type: "text", text: `Fetched ${snapshot.repos.length} repositories (0 failed).` }],
+        structuredContent: {
+          ...snapshot,
+          prefs: getDemoPrefs(activePrefs),
+          pushJobs: [],
+          fetchedCount: snapshot.repos.length,
+          failedCount: 0,
+          updatedAt: new Date().toISOString(),
+        },
+      };
+    }
+
+    if (DEMO_READ_ONLY_TOOLS.has(name)) {
+      return {
+        isError: true,
+        content: [{ type: "text", text: "Demo mode is read-only." }],
+        structuredContent: { error: "Demo mode is read-only." },
+      };
+    }
+
+    if (name === "open_projectpulse" || name === "refresh_repos") {
+      const snapshot = getDemoSnapshot();
+      return {
+        content: [{ type: "text", text: `${snapshot.repos.length} Git repositories checked.` }],
+        structuredContent: {
+          ...snapshot,
+          prefs: getDemoPrefs(activePrefs),
+          pushJobs: [],
+          updatedAt: new Date().toISOString(),
+        },
+      };
+    }
+  }
 
   if (name === "repo_details") {
     const details = await collectRepoDetails(args?.repo);
