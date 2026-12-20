@@ -4,10 +4,20 @@ All notable changes to ProjectPulse will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.3.0] - 2026-12-20
+
+### Added
+- Added glossary and Japanese typography guard tests to CI (`mcp/test/i18n.test.mjs`).
+- Featured the free native macOS app in `README.md` with screenshot, landing page link, and Homebrew install command.
 
 ### Changed
 - Renamed branding, plugin ID, MCP tool, and repository from Project Pulse (`project-pulse`, `open_project_pulse`, `PROJECT_PULSE_DIRS`) to ProjectPulse (`projectpulse`, `open_projectpulse`, `PROJECTPULSE_DIRS`, with legacy fallback for `PROJECT_PULSE_DIRS` and previous `prefs.json`).
+- Aligned status colors (clean teal, dirty amber, sync blue, danger red) with the native ProjectPulse macOS app across light and dark themes.
+- Made filter pills stay on a single line in narrow sidebars by hiding numeric counts via CSS container queries.
+- Removed the Live toggle button from the header and moved live auto-refresh into Settings (enabled by default).
+
+### Fixed
+- Aligned Japanese translations and typography with the ProjectPulse macOS app glossary.
 
 ## [1.2.1] - 2026-12-19
 
