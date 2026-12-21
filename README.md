@@ -14,7 +14,7 @@ Prefer a standalone desktop app outside Antigravity? **ProjectPulse for macOS** 
 
 It adds a menu bar status item, syntax-highlighted diffs with inline editing, a searchable commit history, visual image diffs, guided first-run folder discovery, Sparkle auto-updates, and full English, German, and Japanese localization.
 
-**[Download ProjectPulse for macOS (Free)](https://www.visualfusion.de/en/projectpulse/)** · or install via Homebrew:
+**[Download ProjectPulse for macOS (Free)](https://www.visualfusion.de/en/projectpulse)** · or install via Homebrew:
 
 ```bash
 brew install --cask visualfusion/tap/projectpulse

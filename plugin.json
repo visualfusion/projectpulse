@@ -5,7 +5,7 @@
   "description": "Live Git status dashboard for your local repositories in Antigravity — diffs, commit inspection, tags, stashes, push-gate aware async push, and chat actions (EN/DE/JA).",
   "author": {
     "name": "Christian Hamann",
-    "url": "https://visualfusion.de"
+    "url": "https://www.visualfusion.de/en"
   },
   "homepage": "https://github.com/visualfusion/projectpulse",
   "repository": {
